@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio — Ayush Aryan</title>
+    <link rel="icon" type="image/png" href="vedam logo .png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --red: #e22b2b;
+        --deep-red: #b21b1b;
+        --blue: #0b4fa8;
+        --dark: #0b0f1a;
+        --glass: rgba(255, 255, 255, 0.06);
+        --glass-2: rgba(255, 255, 255, 0.04);
+        --accent: linear-gradient(
+          135deg,
+          rgba(226, 43, 43, 0.95),
+          rgba(11, 79, 168, 0.95)
+        );
+        --radius: 14px;
+        font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: #fff;
+        background: radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 255, 255, 0.02),
+            transparent 10%
+          ),
+          linear-gradient(180deg, rgba(7, 10, 20, 0.9), rgba(0, 0, 0, 0.9));
+        background-blend-mode: overlay;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .hero {
+        position: relative;
+        width: 100%;
+        min-height: 72vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px;
+        background-image: url("hero-bg.jpg");
+        background-size: cover;
+        background-position: center;
+        border-bottom: 6px solid rgba(0, 0, 0, 0.4);
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 15, 30, 0.35),
+          rgba(11, 15, 30, 0.65)
+        );
+        mix-blend-mode: multiply;
+      }
+
+      .container {
+        position: relative;
+        width: min(1200px, 94%);
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 34px;
+        align-items: center;
+      }
+
+      .profile-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.02)
+        );
+        border-radius: var(--radius);
+        padding: 22px;
+        box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .avatar-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--red);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        background: linear-gradient(135deg, var(--red), var(--blue));
+      }
+
+      .name {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        margin: 0;
+      }
+      .role {
+        font-size: 13px;
+        opacity: 0.9;
+      }
+
+      .bio {
+        font-size: 13px;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+      .btn:hover {
+        transform: translateY(-4px);
+      }
+
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .hero-title {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .spidey-mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        box-shadow: 0 10px 40px rgba(11, 79, 168, 0.2);
+        font-weight: 900;
+        font-size: 18px;
+        color: #fff;
+        /* -webkit-mask-image: linear-gradient(#000 0 0);
+       */
+      }
+
+      .intro {
+        font-size: clamp(20px, 3.4vw, 30px);
+        margin: 0;
+        line-height: 1.02;
+        font-weight: 900;
+        letter-spacing: -1px;
+        text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+      }
+      .tagline {
+        font-size: 15px;
+        opacity: 0.9;
+      }
+
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+      }
+      .project {
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--glass-2);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 160px;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .project:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(2, 6, 23, 0.6);
+      }
+
+      .proj-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.3);
+      }
+
+      .proj-title {
+        font-weight: 800;
+      }
+      .proj-desc {
+        font-size: 13px;
+        opacity: 0.92;
+      }
+
+      .contact-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .contact-left {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .contact-btn {
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: var(--red);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      footer {
+        padding: 26px 24px;
+        text-align: center;
+        opacity: 0.9;
+      }
+
+      @media (max-width: 880px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          min-height: 84vh;
+          padding: 28px 16px;
+        }
+        .profile-card {
+          order: 2;
+        }
+      }
+      .spidey-mark {
+        display: flex;
+        justify-content: center;
+        align-items: center; 
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <aside class="profile-card">
+          <div class="avatar-wrap">
+            <img src="My Photo.jpeg" alt="Photo" class="avatar" />
+            <div>
+              <h1 class="name">Ayush Aryan</h1>
+              <!-- <audio id="bg-music" loop>
+                <source
+                  src="Annihilate Song (Lyrics)  Spider-Man_ Across the Spider-Verse.mp3"
+                  type="audio/mpeg"
+                />
+              </audio>
+
+              <script>
+                document.addEventListener(
+                  "click",
+                  () => {
+                    const audio = document.getElementById("bg-music");
+                    audio.play();
+                  },
+                  { once: true }
+                );
+              </script> -->
+              <div class="role">
+                Frontend Developer • UI Designer • Spider-fan
+              </div>
+            </div>
+          </div>
+
+          <p class="bio">
+            I am a creator who weaves ideas into web-strong solutions. From
+            building sleek, impactful projects to untangling tricky problems, I
+            swing in where others get stuck and leave behind something stronger,
+            sharper, and smarter.
+          </p>
+
+          <div class="links">
+            <a class="btn" href="#projects" target="_blank">Projects</a>
+            <a class="btn" href="#about" target="_blank">About</a>
+            <a class="btn" href="#contact" target="_blank">Contact</a>
+          </div>
+
+          <div
+            style="margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap"
+          >
+            <a class="btn" href="#" target="_blank">Resume</a>
+            <a
+              class="btn"
+              href="https://github.com/ayushharyan19"
+              target="_blank"
+              >GitHub</a
+            >
+            <a
+              class="btn"
+              href="https://x.com/ayushharyan19?s=08"
+              target="_blank"
+              >Twitter</a
+            >
+          </div>
+        </aside>
+
+        <main class="content">
+          <div>
+            <div class="hero-title">
+              <div class="spidey-mark">
+                <img
+                  src="Spider-Symbol-Design-PNG.png"
+                  height="50"
+                  width="80"
+                />
+              </div>
+              <div>
+                <h2 class="intro">
+                  Hey — I'm <span style="color: var(--red)">Ayush Aryan</span>.
+                  I build slick interfaces and pixel-perfect layouts.
+                </h2>
+                <div class="tagline">
+                  Designer • Coder • Friendly Neighbourhood Frontender
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section id="projects">
+            <h3 style="margin: 0 0 8px 0">Selected Projects</h3>
+            <div class="projects">
+              <article class="project">
+                <img src="isagi 1.jpg" alt="Project 1" class="proj-img" />
+                <div class="proj-title">Calculator</div>
+                <div class="proj-desc">
+                  A simple scientific Calculator but with a twist in the
+                  interface.
+                </div>
+              </article>
+
+              <article class="project">
+                <img src="lorenzo.jpg" alt="Project 2" class="proj-img" />
+                <div class="proj-title">
+                  Founding Website of MY PRODUCTIVITY APP.
+                </div>
+                <div class="proj-desc">
+                  A website solely for the promotion of my upcoming APP, skills
+                  used - HTML, CSS, Flexbox, JavaScript.
+                </div>
+              </article>
+
+              <article class="project">
+                <img src="isagi 2.jpg" alt="Project 3" class="proj-img" />
+                <div class="proj-title">My Own Application - 'Ego Lock'</div>
+                <div class="proj-desc">
+                  THE MOST PRODUCTIVE APP ANYONE WILL EVER EXPERIENCE IS HERE,
+                  AND THE THEME!?, YEAHH YOU GUESSED IT RIGHT, IT'S BLUE LOCK
+                  THEMED. ALSO THERE IS REWARDS ON EVERY TASK YOU COMPLETE, AND
+                  THERE ARE SEVERE LOSSES (PUNISHMENTS), UNLIKE OTHER APPS WHERE
+                  THE USER GETS OFF THE PUNISHMENTS EASY.. THIS IS A TOTALLY
+                  DIFFERENT WORLD FOR THEM AND FOR ANYONE WHO WANNA BRING OUT
+                  THEIR INNER EGO.
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="about">
+            <h3 style="margin: 16px 0 8px 0">About</h3>
+            <p style="margin: 0 0 12px 0">
+              I am a budding web developer who started my journey by learning
+              the building blocks of the web—HTML and CSS—and quickly fell in
+              love with crafting clean, responsive, and accessible designs. Over
+              time, I have sharpened my skills in structuring pages that not
+              only look great but also adapt seamlessly to different devices. I
+              enjoy working with tools like VS Code, GitHub, and Chrome
+              DevTools, which feel like my own “web-slingers” for debugging,
+              experimenting, and shipping projects. What excites me most about
+              building products is the chance to turn ideas into interactive
+              experiences that people can actually use and enjoy. From my first
+              static page to creating responsive layouts that feel alive, every
+              step has been a climb up the wall of web development—and I am only
+              getting started.
+            </p>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <div
+                style="
+                  min-width: 220px;
+                  background: var(--glass);
+                  padding: 12px;
+                  border-radius: 10px;
+                  border: 1px solid rgba(255, 255, 255, 0.03);
+                "
+              >
+                <div style="font-weight: 800">Skills</div>
+                <div style="font-size: 13px; opacity: 0.92">
+                  HTML • CSS • Responsive Design • Accessibility • SCSS
+                </div>
+              </div>
+              <div
+                style="
+                  min-width: 220px;
+                  background: var(--glass);
+                  padding: 12px;
+                  border-radius: 10px;
+                  border: 1px solid rgba(255, 255, 255, 0.03);
+                "
+              >
+                <div style="font-weight: 800">Tools</div>
+                <div style="font-size: 13px; opacity: 0.92">
+                  VSCode • Figma • Git • Chrome DevTools
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="contact">
+            <div class="contact-card">
+              <div class="contact-left">
+                <div
+                  style="
+                    width: 52px;
+                    height: 52px;
+                    background: var(--accent);
+                    border-radius: 10px;
+                    display: grid;
+                    place-items: center;
+                    font-weight: 900;
+                  "
+                >
+                  @
+                </div>
+                <div>
+                  <div style="font-weight: 800">
+                    Let's build something together
+                  </div>
+                  <div style="font-size: 13px; opacity: 0.9">
+                    Send me an email at
+                    <strong>ayush19062006@gmail.com</strong> or hit the button.
+                  </div>
+                </div>
+              </div>
+              <a class="contact-btn" href="mailto:ayush19062006@gmail.com"
+                >Email Me</a
+              >
+            </div>
+          </section>
+
+          <footer>
+            <small
+              >© <span id="year"></span> Ayush Aryan • Built with ❤️ and
+              spider-sense</small
+            >
+          </footer>
+        </main>
+      </div>
+    </header>
+
+    <script>
+      document.getElementById("2025").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
